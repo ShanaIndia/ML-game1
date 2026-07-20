@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI vs. Code: The Diagnostic Lab</title>
+  <meta name="description" content="An interactive game to learn the differences between traditional programming and machine learning using a heart disease diagnostic assistant.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow-bg"></div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+        <h1>Diagnostic Lab Assistant</h1>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-step active" id="step-indicator-intro">
+          <span class="step-num">0</span>
+          <span class="step-label">Intro</span>
+        </div>
+        <div class="progress-step" id="step-indicator-level1">
+          <span class="step-num">1</span>
+          <span class="step-label">Traditional Rules</span>
+        </div>
+        <div class="progress-step" id="step-indicator-level2">
+          <span class="step-num">2</span>
+          <span class="step-label">Machine Learning</span>
+        </div>
+        <div class="progress-step" id="step-indicator-level3">
+          <span class="step-num">3</span>
+          <span class="step-label">Sandbox & Compare</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      
+      <!-- INTRO SCREEN -->
+      <section id="screen-intro" class="screen active">
+        <div class="hero-section">
+          <span class="badge">CLINICAL SEMINAR</span>
+          <h2>Traditional Code <br><span class="highlight-text">vs</span> Machine Learning</h2>
+          <p class="hero-description">
+            Hello, Resident! You've been tasked with creating an automated tool to classify **Heart Disease Risk** in patients.
+            You will use two different clinical approaches: writing hardcoded rules, and training an AI model.
+          </p>
+          <div class="intro-grid">
+            <div class="intro-card">
+              <div class="card-icon code-icon">
+                <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="9" x2="15" y2="9"></line><line x1="9" y1="13" x2="15" y2="13"></line><line x1="9" y1="17" x2="11" y2="17"></line></svg>
+              </div>
+              <h3>Rule-Based Code</h3>
+              <p>You write explicit medical criteria (rules) based on Blood Pressure and Cholesterol. Simple and transparent, but how does it handle complex patient trials?</p>
+            </div>
+            <div class="intro-card">
+              <div class="card-icon ml-icon">
+                <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M12 6v12"></path><path d="M8 10h8"></path></svg>
+              </div>
+              <h3>Machine Learning AI</h3>
+              <p>You label a few historical patients as Healthy or High Risk. The computer finds the mathematical boundary automatically. Robust to real-world clinical noise.</p>
+            </div>
+          </div>
+          <button id="btn-start-game" class="btn primary-btn large-btn">Enter Diagnostic Lab</button>
+        </div>
+      </section>
+
+      <!-- LEVEL 1: TRADITIONAL PROGRAMMING -->
+      <section id="screen-level1" class="screen">
+        <div class="grid-layout">
+          
+          <div class="panel-control">
+            <div class="panel-header">
+              <h2>Level 1: The Rulebook Writer</h2>
+              <p class="subtitle">Traditional Programming: Humans Write the Logic</p>
+            </div>
+
+            <div class="instructions-box">
+              <p><strong>Goal:</strong> Diagnose patients as <strong>High Risk</strong> (red) or <strong>Healthy</strong> (green).</p>
+              <p id="level1-task-desc">Analyze the patient charts. Build manual logic conditions to sort patients. Get 100% accuracy on the Clean Registry.</p>
+            </div>
+
+            <div class="rule-builder-container">
+              <h3>Diagnostic Rule List</h3>
+              <div class="rule-scroll-area" id="rules-list">
+                <!-- Rules dynamically added here -->
+              </div>
+              <button id="btn-add-rule" class="btn secondary-btn small-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Add OR Condition
+              </button>
+            </div>
+
+            <div class="actions-container">
+              <button id="btn-run-traditional" class="btn primary-btn">Test Diagnostic Rules</button>
+              <button id="btn-next-level1-storm" class="btn secondary-btn hidden">Load Clinical Trial</button>
+              <button id="btn-go-to-level2" class="btn success-btn hidden">Proceed to Level 2 (AI)</button>
+            </div>
+          </div>
+
+          <div class="panel-visualization">
+            <div class="visualizer-header">
+              <h3>Patient Registry <span id="crystal-batch-label" class="batch-pill-clean">Clean Registry</span></h3>
+              <div class="stats-display">
+                <div class="stat-box">
+                  <span class="stat-val" id="traditional-accuracy">0%</span>
+                  <span class="stat-lbl">Accuracy</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-val" id="traditional-sorted">0/10</span>
+                  <span class="stat-lbl">Diagnosed</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="visualizer-card">
+              <div class="plot-container">
+                <canvas id="canvas-traditional" width="450" height="350"></canvas>
+                <div class="axis-label x-axis">Blood Pressure (mmHg) →</div>
+                <div class="axis-label y-axis">Cholesterol (mg/dL) →</div>
+              </div>
+            </div>
+            
+            <div class="crystal-legend">
+              <span class="legend-item"><span class="dot energized"></span> High Risk Patients</span>
+              <span class="legend-item"><span class="dot stable"></span> Healthy Patients</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- LEVEL 2: MACHINE LEARNING -->
+      <section id="screen-level2" class="screen">
+        <div class="grid-layout">
+          
+          <div class="panel-control">
+            <div class="panel-header">
+              <h2>Level 2: The AI Resident</h2>
+              <p class="subtitle">Machine Learning: AI Discovers the Pattern</p>
+            </div>
+
+            <div class="instructions-box" id="ml-instructions">
+              <p><strong>Goal:</strong> Let the AI learn the risk boundary. No rule writing allowed!</p>
+              <p>Label the 10 reference patient charts below to train the diagnostic model.</p>
+            </div>
+
+            <!-- Training Labeling Interface -->
+            <div class="ml-labeling-container" id="ml-labeling-box">
+              <div class="labeling-header">
+                <h3>Labeling Patients: <span id="label-count">0 / 10</span></h3>
+                <p class="small-desc">Teach the AI by classifying these sample patient charts.</p>
+              </div>
+              <div class="active-crystal-card" id="active-crystal-container">
+                <div class="crystal-visual-box">
+                  <div class="pulse-ring"></div>
+                  <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" class="heart-icon">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                  </svg>
+                </div>
+                <div class="crystal-details">
+                  <p>Systolic BP: <span id="detail-lum" class="val-highlight">120</span> <span class="unit">mmHg</span></p>
+                  <p>Cholesterol: <span id="detail-vib" class="val-highlight">200</span> <span class="unit">mg/dL</span></p>
+                </div>
+                <div class="label-buttons">
+                  <button id="btn-label-stable" class="btn label-btn stable-btn">Healthy (Green)</button>
+                  <button id="btn-label-energized" class="btn label-btn energized-btn">High Risk (Red)</button>
+                </div>
+              </div>
+              <div class="labeling-completed-msg hidden" id="labeling-done-message">
+                <div class="success-checkmark">✔</div>
+                <p>Training data prepared!</p>
+              </div>
+            </div>
+
+            <!-- Training Actions -->
+            <div class="ml-training-controls" id="ml-training-controls">
+              <h3>AI Training Monitor</h3>
+              <div class="training-stats">
+                <div class="t-stat">
+                  <span class="t-lbl">Training Cycles:</span>
+                  <span class="t-val" id="ml-epoch">0 / 200</span>
+                </div>
+                <div class="t-stat">
+                  <span class="t-lbl">Error Rate:</span>
+                  <span class="t-val" id="ml-loss">--</span>
+                </div>
+              </div>
+              <div class="progress-bar-inner">
+                <div class="progress-fill" id="training-progress-fill" style="width: 0%"></div>
+              </div>
+              <button id="btn-train-ml" class="btn primary-btn disabled" disabled>Train AI Classifier</button>
+            </div>
+
+            <div class="actions-container">
+              <button id="btn-run-ml-test" class="btn success-btn hidden">Run Automated Diagnosis</button>
+              <button id="btn-go-to-level3" class="btn success-btn hidden">Proceed to Sandbox & Review</button>
+            </div>
+          </div>
+
+          <div class="panel-visualization">
+            <div class="visualizer-header">
+              <h3>AI Decision Space <span class="batch-pill-storm">Clinical Trial Registry</span></h3>
+              <div class="stats-display">
+                <div class="stat-box">
+                  <span class="stat-val" id="ml-accuracy">0%</span>
+                  <span class="stat-lbl">Accuracy</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-val" id="ml-sorted">0/50</span>
+                  <span class="stat-lbl">Diagnosed</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="visualizer-card">
+              <div class="plot-container">
+                <canvas id="canvas-ml" width="450" height="350"></canvas>
+                <div class="axis-label x-axis">Blood Pressure (mmHg) →</div>
+                <div class="axis-label y-axis">Cholesterol (mg/dL) →</div>
+              </div>
+            </div>
+
+            <div class="crystal-legend">
+              <span class="legend-item"><span class="dot energized"></span> Labeled High Risk</span>
+              <span class="legend-item"><span class="dot stable"></span> Labeled Healthy</span>
+              <span class="legend-item"><span class="dot unlabeled"></span> Unlabeled Patients</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- LEVEL 3: SANDBOX & TAKEAWAY -->
+      <section id="screen-level3" class="screen">
+        <div class="takeaway-section">
+          <h2>Clinical Takeaway</h2>
+          <p class="takeaway-subtitle">Traditional Rules vs. Machine Learning in Healthcare</p>
+          
+          <div class="comparison-grid">
+            <div class="comparison-card">
+              <div class="card-badge traditional-badge">Traditional Programming</div>
+              <div class="paradigm-formula">Patient Stats + Human Rules ➔ Diagnosis</div>
+              <ul>
+                <li><strong>Human Hardcoded:</strong> Perfect for strict guidelines (e.g. "If Blood Pressure > 180, emergency").</li>
+                <li><strong>Fragile:</strong> Hard to adjust when multiple health indicators (BP, Cholesterol, Age) rise together.</li>
+                <li><strong>Clear & Audit-ready:</strong> You can trace the exact logic condition that triggered a diagnosis.</li>
+              </ul>
+            </div>
+            
+            <div class="comparison-card">
+              <div class="card-badge ml-badge">Machine Learning</div>
+              <div class="paradigm-formula">Patient Stats + Past Diagnoses ➔ AI Model</div>
+              <ul>
+                <li><strong>AI Discovered:</strong> Automatically weighs multiple indicators to find complex patterns.</li>
+                <li><strong>Adaptive:</strong> Smoothly handles overlapping symptoms and real-world clinical noise.</li>
+                <li><strong>Mathematical Model:</strong> Decisions are based on neural weights, which are harder to trace than a simple `if/else` statement.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="sandbox-section">
+          <div class="sandbox-header">
+            <h2>Interactive Diagnostic Sandbox</h2>
+            <p>Click on the grid below to create custom patient records (red = high risk, green = healthy) and train different AI models to see how they learn!</p>
+          </div>
+
+          <div class="sandbox-layout">
+            <div class="sandbox-controls">
+              <div class="control-group">
+                <label>1. Select Patient Status to Paint:</label>
+                <div class="sandbox-modes">
+                  <button id="btn-sb-yellow" class="btn sb-type-btn active energized-btn">High Risk (Red)</button>
+                  <button id="btn-sb-blue" class="btn sb-type-btn stable-btn">Healthy (Green)</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label>2. Choose Model Complexity:</label>
+                <select id="select-sb-model" class="dropdown">
+                  <option value="linear">Linear Boundary (Straight line divider)</option>
+                  <option value="complex">(Recommended) Deep Neural Network (Complex curved regions)</option>
+                </select>
+              </div>
+
+              <div class="control-group font-small">
+                <p class="help-text" id="linear-help">
+                  <strong>Linear boundary:</strong> Splits the patients with a straight line. Best when high risk is on one side, and healthy on the other.
+                </p>
+                <p class="help-text hidden" id="complex-help">
+                  <strong>Deep Neural Network:</strong> Uses multi-layer mathematical nodes to envelope complex pockets, concentric circles, or diagonal patterns.
+                </p>
+              </div>
+
+              <div class="sandbox-actions">
+                <button id="btn-sb-train" class="btn primary-btn">Train Model</button>
+                <button id="btn-sb-clear" class="btn secondary-btn">Clear Patients</button>
+              </div>
+
+              <div class="sandbox-stats-box">
+                <p>Model Accuracy: <strong id="sb-accuracy">--</strong></p>
+                <p>Training Cycles: <strong id="sb-epochs">0</strong></p>
+              </div>
+            </div>
+
+            <div class="sandbox-visualizer">
+              <div class="plot-container large-plot">
+                <canvas id="canvas-sandbox" width="500" height="400"></canvas>
+                <div class="axis-label x-axis">Blood Pressure (mmHg) →</div>
+                <div class="axis-label y-axis">Cholesterol (mg/dL) →</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <p>Educational tool designed for Medical Informatics & Computer Science. &copy; 2026.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
